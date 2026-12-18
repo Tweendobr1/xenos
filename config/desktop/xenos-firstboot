@@ -1,0 +1,24 @@
+#!/bin/sh
+# Applied once on the first login of each new user.
+set -eu
+
+marker="$HOME/.local/share/xenos/firstboot"
+[ -f "$marker" ] && exit 0
+mkdir -p "${marker%/*}"
+
+if command -v plasma-apply-wallpaperimage >/dev/null 2>&1; then
+    plasma-apply-wallpaperimage \
+        /usr/share/wallpapers/xenos/contents/images/1920x1080.png \
+        >/dev/null 2>&1 || true
+fi
+
+if command -v plasma-apply-colorscheme >/dev/null 2>&1; then
+    plasma-apply-colorscheme XENos >/dev/null 2>&1 || true
+fi
+
+# Show the beginner guide on the first login, after the desktop is ready.
+if command -v xenos-guide >/dev/null 2>&1; then
+    ( sleep 3; xenos-guide ) >/dev/null 2>&1 &
+fi
+
+touch "$marker"

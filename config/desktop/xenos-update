@@ -1,0 +1,10 @@
+#!/bin/sh
+# XENos system update helper.
+set -eu
+
+printf '\n'
+printf '  XENos Linux — system update\n'
+printf '  ────────────────────────────\n'
+printf '  Repositories: Arch core / extra\n\n'
+
+exec sudo /usr/bin/pacman -Syu "$@"

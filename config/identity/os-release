@@ -1,0 +1,11 @@
+NAME="XENos Linux"
+PRETTY_NAME="XENos Linux (Arch Linux based)"
+ID=xenos
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;225;29;46"
+HOME_URL="https://xenos.example.org/"
+DOCUMENTATION_URL="https://xenos.example.org/docs"
+SUPPORT_URL="https://xenos.example.org/support"
+BUG_REPORT_URL="https://xenos.example.org/issues"
+LOGO=xenos-logo

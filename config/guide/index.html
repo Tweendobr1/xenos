@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XENos: guide для новичка</title>
+<style>
+  :root {
+    --bg: #0c0407;
+    --panel: #1a070c;
+    --accent: #e11d2e;
+    --text: #f6e9eb;
+    --muted: #d3a1a8;
+    --code: #12060a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, var(--bg), #2c0811);
+    color: var(--text);
+    font: 16px/1.65 "Noto Sans", "Segoe UI", sans-serif;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+  header {
+    padding: 48px 32px;
+    border-radius: 18px;
+    background: var(--panel);
+    border-left: 6px solid var(--accent);
+  }
+  h1 { margin: 0; font-size: 52px; letter-spacing: 2px; }
+  h1 span { color: var(--accent); }
+  header p { color: var(--muted); margin: 8px 0 0; font-size: 18px; }
+  nav {
+    margin: 24px 0;
+    padding: 18px 24px;
+    background: var(--panel);
+    border-radius: 14px;
+  }
+  nav a { color: var(--accent); text-decoration: none; margin-right: 18px; white-space: nowrap; }
+  nav a:hover { text-decoration: underline; }
+  section {
+    background: var(--panel);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin: 18px 0;
+  }
+  h2 { margin-top: 0; color: var(--accent); font-size: 26px; }
+  h3 { color: var(--text); font-size: 19px; margin-bottom: 4px; }
+  code, pre {
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    background: var(--code);
+    border-radius: 6px;
+  }
+  code { padding: 2px 6px; color: #ff9aa5; }
+  pre { padding: 14px 16px; overflow-x: auto; border-left: 3px solid var(--accent); }
+  pre code { background: none; padding: 0; color: #ffe1e5; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #3a161d; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .tip {
+    background: #250910;
+    border-left: 4px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 8px;
+    color: var(--muted);
+    margin: 12px 0;
+  }
+  footer { color: var(--muted); text-align: center; margin-top: 36px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>XE<span>NOS</span> Linux</h1>
+  <p>Краткий-guide по Arch Linux для новичка. Ты установил XENos — вот что нужно знать в первый день.</p>
+</header>
+
+<nav>
+  <a href="#start">С чего начать</a>
+  <a href="#pacman">pacman</a>
+  <a href="#sudo">sudo и пользователи</a>
+  <a href="#aur">AUR</a>
+  <a href="#services">Службы</a>
+  <a href="#net">Сеть</a>
+  <a href="#fix">Если что-то не работает</a>
+  <a href="#xen">Своё в XENos</a>
+</nav>
+
+<section id="start">
+  <h2>1. С чего начать</h2>
+  <p>Открой терминал (Konsole) и посмотри, что за система у тебя получилась:</p>
+  <pre><code>xenos-info        # карточка системы + фирменный fastfetch
+xenosfetch        # только fastfetch с логотипом XENOS
+xenos-update      # обновление системы</code></pre>
+  <div class="tip">Обновляй систему регулярно, но не забывай: Arch — rolling release. Перед большим обновлением полезно заглянуть на archlinux.org и проверить новости.</div>
+</section>
+
+<section id="pacman">
+  <h2>2. pacman — менеджер пакетов</h2>
+  <table>
+    <tr><th>Задача</th><th>Команда</th></tr>
+    <tr><td>Обновить всё</td><td><code>sudo pacman -Syu</code></td></tr>
+    <tr><td>Установить пакет</td><td><code>sudo pacman -S имя</code></td></tr>
+    <tr><td>Удалить пакет с зависимостями</td><td><code>sudo pacman -Rns имя</code></td></tr>
+    <tr><td>Найти в репозиториях</td><td><code>pacman -Ss слово</code></td></tr>
+    <tr><td>Информация о пакете</td><td><code>pacman -Si имя</code></td></tr>
+    <tr><td>Кто владеет файлом</td><td><code>pacman -F /путь/к/файлу</code> (нужно <code>pacman -Fy</code> один раз)</td></tr>
+    <tr><td>Список установленных</td><td><code>pacman -Q</code></td></tr>
+    <tr><td>Удалить неиспользуемые зависимости</td><td><code>sudo pacman -Qdtq | sudo pacman -Rns -</code></td></tr>
+    <tr><td>Очистить кэш пакетов</td><td><code>sudo pacman -Sc</code></td></tr>
+  </table>
+  <div class="tip">Никогда не прерывай <code>pacman -Syu</code> и не обновляй только часть системы (<code>-Sy</code> без <code>-u</code>) — это главная причина сломанного Arch.</div>
+</section>
+
+<section id="sudo">
+  <h2>3. sudo и пользователи</h2>
+  <p>Твой пользователь уже в группе <code>wheel</code>, поэтому <code>sudo</code> работает. В XENos оболочка по умолчанию — zsh со starship.</p>
+  <pre><code>sudo pacman -Syu          # выполнить от root
+passwd                    # сменить свой пароль
+groups                    # посмотреть свои группы
+usermod -aG wheel имя     # добавить пользователя в группу wheel</code></pre>
+</section>
+
+<section id="aur">
+  <h2>4. AUR — что это и как ставить</h2>
+  <p>AUR (Arch User Repository) — репозиторий рецептов сборки от пользователей. В официальных репозиториях пакета нет — есть в AUR.</p>
+  <pre><code># например, yay:
+sudo pacman -S --needed git base-devel
+git clone https://aur.archlinux.org/yay.git
+cd yay
+makepkg -si</code></pre>
+  <p>Потом: <code>yay -S пакет</code>. Внимательно читай PKGBUILD перед сборкой — это исполняемый код.</p>
+  <div class="tip">XENos Setup (Calamares) тоже собран из AUR при создании ISO, потому что в официальных репозиториях его нет.</div>
+</section>
+
+<section id="services">
+  <h2>5. Службы systemd</h2>
+  <pre><code>systemctl status service     # состояние
+sudo systemctl enable service # включить при загрузке
+sudo systemctl start service  # запустить сейчас
+sudo systemctl disable service# убрать из автозагрузки
+journalctl -u service -f      # живые логи службы</code></pre>
+  <p>В XENos уже включены NetworkManager, Plasma Login Manager (экран входа), Bluetooth и CUPS.</p>
+</section>
+
+<section id="net">
+  <h2>6. Сеть</h2>
+  <pre><code>nmcli device status              # состояния интерфейсов
+nmcli device wifi list           # список Wi-Fi
+nmcli device wifi connect "SSID" password "пароль"
+nmcli connection show            # сохранённые подключения</code></pre>
+  <p>Есть и графический интерфейс — значок сети в трее Plasma.</p>
+</section>
+
+<section id="fix">
+  <h2>7. Если что-то не работает</h2>
+  <table>
+    <tr><th>Проблема</th><th>Что попробовать</th></tr>
+    <tr><td>Нет звука</td><td><code>pactl info</code>, <code>wpctl status</code>, проверить вывод <code>aplay -l</code></td></tr>
+    <tr><td>Нет Wi-Fi</td><td><code>rfkill list</code>, <code>nmcli radio wifi on</code></td></tr>
+    <tr><td>Ошибки подписей pacman</td><td><code>sudo pacman-key --init &amp;&amp; sudo pacman-key --populate archlinux</code></td></tr>
+    <tr><td>Сломался GRUB</td><td><code>sudo grub-install /dev/sdX &amp;&amp; sudo grub-mkconfig -o /boot/grub/grub.cfg</code></td></tr>
+    <tr><td>Не грузится Plasma</td><td>зайти в TTY (Ctrl+Alt+F2), посмотреть <code>systemctl status plasmalogin</code></td></tr>
+    <tr><td>Нужна help</td><td>Arch Wiki — главный источник: <code>wiki.archlinux.org</code></td></tr>
+  </table>
+  <div class="tip">Главное правило Arch: сначала читай Arch Wiki, потом выполняй команду. 90% вопросов уже отвечены там.</div>
+</section>
+
+<section id="xen">
+  <h2>8. Своё в XENos</h2>
+  <ul>
+    <li><code>xenos-info</code> — инфокарта системы и fastfetch с логотипом XENOS.</li>
+    <li><code>xenos-update</code> — обновление системы с фирменным заголовком.</li>
+    <li><code>xenos-guide</code> — открыть этот гайд снова.</li>
+    <li>Обои и цветовая схема XENos применяются при первом входе.</li>
+    <li>GRUB и загрузка тоже в фирменной теме: логотип XENOS и красный акцент.</li>
+  </ul>
+  <p>Если захочешь собрать свою версию ISO — всё лежит в каталоге проекта XENos: менять можно обои (<code>config/art</code>), софт (<code>config/packages-rootfs.x86_64</code>), логотип fastfetch (<code>config/fastfetch/logo.txt</code>) и брендинг установщика.</p>
+</section>
+
+<footer>XENos Linux — Arch-based · KDE Plasma · XENos Setup</footer>
+</div>
+</body>
+</html>

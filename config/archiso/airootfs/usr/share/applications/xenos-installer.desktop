@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Install XENos
+Comment=Install XENos Linux on this computer
+Exec=/usr/local/bin/start-calamares
+Icon=calamares
+Terminal=false
+Categories=System;
+Keywords=install;setup;calamares;
+StartupNotify=true

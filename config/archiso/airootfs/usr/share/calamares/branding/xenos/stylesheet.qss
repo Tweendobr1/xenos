@@ -1,0 +1,7 @@
+QWidget {
+    font-family: "Noto Sans", "DejaVu Sans", sans-serif;
+}
+
+#sidebarApp {
+    background-color: #16070b;
+}

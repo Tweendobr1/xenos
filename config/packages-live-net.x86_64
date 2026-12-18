@@ -1,0 +1,70 @@
+# Live/install environment for the XENos netinstall ISO.
+# Deliberately minimal: no KDE, no browser. The installed system gets the
+# full package list from config/packages-rootfs.x86_64 over the network.
+
+# Base
+base
+linux
+linux-firmware
+intel-ucode
+amd-ucode
+mkinitcpio
+mkinitcpio-archiso
+systemd
+sudo
+networkmanager
+wpa_supplicant
+openssh
+reflector
+rsync
+man-db
+man-pages
+bash-completion
+nano
+vim
+less
+which
+git
+curl
+wget
+ca-certificates
+
+# Full KDE Plasma live session + Plasma Login Manager (installer session is default)
+plasma-meta
+breeze
+plasma-login-manager
+
+# Minimal X11 session for Calamares
+openbox
+xorg-server
+xorg-xinit
+xorg-xhost
+xterm
+mesa
+polkit
+
+# Calamares (built from AUR by build.sh) and its helpers
+calamares-git
+libpwquality
+kcrash
+xorg-xkbcomp
+squashfs-tools
+arch-install-scripts
+
+# Disk tools for partitioning and bootloader
+grub
+syslinux
+efibootmgr
+os-prober
+mtools
+dosfstools
+e2fsprogs
+btrfs-progs
+xfsprogs
+ntfs-3g
+exfatprogs
+gptfdisk
+parted
+
+# Branding in the live session
+fastfetch

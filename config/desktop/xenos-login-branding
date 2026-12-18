@@ -1,0 +1,33 @@
+#!/bin/sh
+# Give the Plasma Login Manager greeter the XENos colour scheme.
+# Run as root by a plasmalogin.service drop-in before the login manager
+# starts. The greeter runs as the unprivileged "plasmalogin" user and keeps
+# its configuration in /var/lib/plasmalogin, created on first boot by
+# systemd-sysusers and systemd-tmpfiles.
+set -eu
+
+HOME_DIR=/var/lib/plasmalogin
+MARKER="$HOME_DIR/.config/xenos-login-branding"
+SCHEME=/usr/share/color-schemes/XENos.colors
+
+[ -f "$MARKER" ] && exit 0
+id plasmalogin >/dev/null 2>&1 || exit 0
+[ -d "$HOME_DIR" ] || exit 0
+[ -f "$SCHEME" ] || exit 0
+
+# KDE reads the greeter's colours from its own kdeglobals. Build it from the
+# installed XENos colour scheme and add the cache hash KDE expects.
+hash=$(sha1sum "$SCHEME" | cut -d' ' -f1)
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+sed "/^\[General\]/a ColorSchemeHash=$hash" "$SCHEME" > "$tmp"
+
+install -d -m 700 -o plasmalogin -g plasmalogin "$HOME_DIR/.config"
+install -m 600 -o plasmalogin -g plasmalogin "$tmp" "$HOME_DIR/.config/kdeglobals"
+# Drop stale greeter caches so the new colours are used right away.
+rm -rf "$HOME_DIR/.cache"
+install -d -m 700 -o plasmalogin -g plasmalogin "$HOME_DIR/.cache"
+
+: > "$MARKER"
+chown plasmalogin:plasmalogin "$MARKER"
+chmod 600 "$MARKER"

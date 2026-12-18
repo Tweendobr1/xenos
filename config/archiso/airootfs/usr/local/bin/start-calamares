@@ -1,0 +1,84 @@
+#!/bin/sh
+#
+# Start the XENos installer (Calamares) from the live KDE Plasma desktop.
+# Runs as liveuser (X11/Wayland autostart, desktop icon, application menu).
+#
+set -u
+
+# Only one installer instance at a time. The lock stays held by the whole
+# script/Calamares process tree and is released automatically on exit.
+LOCK="${XDG_RUNTIME_DIR:-/tmp}/xenos-installer.lock"
+exec 9>"$LOCK" 2>/dev/null || true
+if command -v flock >/dev/null 2>&1; then
+    flock -n 9 || exit 0
+fi
+
+# Probe the same URL Calamares' welcome module requires; a successful HTTPS
+# request means the netinstall can actually reach the Arch mirrors.
+has_internet() {
+    curl -fsS --connect-timeout 3 --max-time 5 -o /dev/null \
+        https://archlinux.org/ 2>/dev/null
+}
+
+# Plasma runs on Wayland; Calamares is drawn through XWayland. Plasma normally
+# exports DISPLAY/XAUTHORITY to the session, but when autostarted early they
+# may not be there yet, so wait for the XWayland socket and authorise root.
+tries=0
+while :; do
+    if [ -z "${XDG_RUNTIME_DIR:-}" ]; then
+        XDG_RUNTIME_DIR="/run/user/$(id -u)"
+        export XDG_RUNTIME_DIR
+    fi
+
+    if [ -z "${XAUTHORITY:-}" ] && [ -f "$XDG_RUNTIME_DIR/xwayland-xauthority" ]; then
+        XAUTHORITY="$XDG_RUNTIME_DIR/xwayland-xauthority"
+        export XAUTHORITY
+    fi
+
+    if [ -z "${DISPLAY:-}" ]; then
+        for sock in /tmp/.X11-unix/X*; do
+            [ -S "$sock" ] || continue
+            DISPLAY=":${sock##*X}"
+            export DISPLAY
+            break
+        done
+    fi
+
+    if [ -n "${DISPLAY:-}" ] && xhost +SI:localuser:root >/dev/null 2>&1; then
+        break
+    fi
+
+    tries=$((tries + 1))
+    [ "$tries" -ge 30 ] && break
+    sleep 1
+done
+
+# Give NetworkManager/DHCP a few seconds to connect silently before popping
+# up the text-mode network setup helper.
+tries=0
+while ! has_internet && [ "$tries" -lt 8 ]; do
+    sleep 1
+    tries=$((tries + 1))
+done
+
+# XENos is a netinstall. Until the live system has a working connection, keep
+# the text-mode network setup (nmtui, run as root via sudo) in front of the
+# user. Calamares' welcome page requires internet anyway.
+while ! has_internet; do
+    xterm -T "XENos network setup" -fa Monospace -fs 11 -geometry 100x28 \
+        -e /usr/local/bin/xenos-network-setup >/dev/null 2>&1 || true
+    sleep 1
+done
+
+# Authorise root on the current display again in case XWayland was restarted,
+# then launch Calamares as root on XWayland (root cannot reliably connect to
+# the user's Wayland socket directly).
+xhost +SI:localuser:root >/dev/null 2>&1 || true
+LANG="${LANG:-en_US.UTF-8}"
+if [ -n "${XAUTHORITY:-}" ]; then
+    exec sudo -n env DISPLAY="$DISPLAY" XAUTHORITY="$XAUTHORITY" \
+        LANG="$LANG" QT_QPA_PLATFORM=xcb /usr/bin/calamares "$@"
+else
+    exec sudo -n env DISPLAY="$DISPLAY" LANG="$LANG" \
+        QT_QPA_PLATFORM=xcb /usr/bin/calamares "$@"
+fi

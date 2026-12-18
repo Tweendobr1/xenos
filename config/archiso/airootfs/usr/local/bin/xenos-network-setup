@@ -1,0 +1,48 @@
+#!/bin/sh
+# Text-mode network setup for the XENos live session.
+# XENos is a netinstall: the target system is downloaded from the internet,
+# so the installer needs a working connection. This helper is launched in
+# an xterm before Calamares when the live system has no connectivity yet.
+set -u
+
+# NetworkManager's polkit policy normally asks for administrator
+# authentication; the live user has passwordless sudo, so run as root.
+if [ "$(id -u)" -ne 0 ]; then
+    exec sudo -n "$0" "$@"
+fi
+
+# Probe the same URL Calamares' welcome module requires; as soon as the
+# HTTPS request succeeds, Calamares can reach the Arch mirrors.
+has_internet() {
+    curl -fsS --connect-timeout 3 --max-time 5 -o /dev/null \
+        https://archlinux.org/ 2>/dev/null
+}
+
+while :; do
+    if has_internet; then
+        exit 0
+    fi
+
+    echo "XENos Linux: network setup"
+    echo "--------------------------"
+    echo "Select a Wi-Fi network or another connection, then activate it."
+    echo "Keep this window open: it closes by itself once the internet works."
+    echo
+    if command -v nmtui-connect >/dev/null 2>&1; then
+        nmtui-connect || true
+    else
+        nmtui || true
+    fi
+
+    if has_internet; then
+        exit 0
+    fi
+
+    echo
+    echo "No internet connection yet. XENos Setup downloads the system"
+    echo "from the internet, so a connection is required to install."
+    echo
+    echo "Press Enter to try again."
+    printf '> '
+    read -r _ || exit 0
+done

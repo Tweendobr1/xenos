@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=XENos
+Description=XENos branded boot splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/xenos
+ScriptFile=/usr/share/plymouth/themes/xenos/xenos.script

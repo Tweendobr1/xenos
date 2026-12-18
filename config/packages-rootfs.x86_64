@@ -1,0 +1,119 @@
+# Packages installed into the target system (offline ISO payload).
+# Keep this list sorted and comment out anything you do not need.
+
+# Base system
+base
+base-devel
+linux
+linux-firmware
+intel-ucode
+amd-ucode
+mkinitcpio
+sudo
+networkmanager
+wpa_supplicant
+openssh
+rsync
+reflector
+pacman-contrib
+man-db
+man-pages
+bash-completion
+nano
+vim
+htop
+git
+curl
+wget
+unzip
+zip
+7zip
+less
+which
+logrotate
+
+# KDE Plasma
+plasma-meta
+plasma-login-manager
+konsole
+dolphin
+kate
+ark
+gwenview
+okular
+spectacle
+discover
+packagekit-qt6
+archlinux-appstream-data
+plasma-nm
+plasma-pa
+bluedevil
+kwallet-pam
+kwalletmanager
+kscreen
+kinfocenter
+systemsettings
+print-manager
+
+# Audio / Bluetooth / printing
+pipewire
+pipewire-pulse
+pipewire-alsa
+pipewire-jack
+wireplumber
+alsa-utils
+sof-firmware
+bluez
+bluez-utils
+cups
+cups-pdf
+system-config-printer
+
+# Graphics and X11 session support
+mesa
+xorg-server
+xorg-xinit
+xorg-xwayland
+
+# Fonts
+noto-fonts
+noto-fonts-cjk
+noto-fonts-emoji
+ttf-dejavu
+ttf-liberation
+
+# Desktop integration
+xdg-user-dirs
+xdg-utils
+
+# Browser
+firefox
+
+# Bootloader and filesystems
+grub
+efibootmgr
+os-prober
+mtools
+dosfstools
+e2fsprogs
+btrfs-progs
+xfsprogs
+ntfs-3g
+exfatprogs
+gptfdisk
+parted
+
+# XENos tools (fastfetch with the XENos ASCII logo + a small daily-use set)
+fastfetch
+bat
+fd
+ripgrep
+fzf
+zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
+tmux
+tree
+jq
+starship
+plymouth

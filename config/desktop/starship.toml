@@ -1,0 +1,18 @@
+# XENos prompt
+format = "$directory$git_branch$git_status$line_break$character"
+
+[character]
+success_symbol = "[❯](bold red)"
+error_symbol = "[❯](bold white)"
+
+[directory]
+truncation_length = 3
+truncate_to_repo = true
+style = "bold red"
+
+[git_branch]
+symbol = " "
+style = "bold white"
+
+[git_status]
+style = "bold yellow"

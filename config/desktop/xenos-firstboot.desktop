@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=XENos first boot setup
+Exec=/usr/local/bin/xenos-firstboot
+Terminal=false
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

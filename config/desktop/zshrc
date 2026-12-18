@@ -1,0 +1,19 @@
+# XENos zsh environment
+autoload -Uz compinit && compinit -i
+zstyle ':completion:*' menu select
+setopt hist_ignore_dups share_history
+HISTSIZE=10000
+SAVEHIST=10000
+HISTFILE="$HOME/.zsh_history"
+
+# Plugins shipped by XENos
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh 2>/dev/null || true
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh 2>/dev/null || true
+eval "$(starship init zsh)" 2>/dev/null || true
+
+# XENos shortcuts
+alias ll='ls -lah --color=auto'
+alias la='ls -A --color=auto'
+alias update='xenos-update'
+alias fetch='xenosfetch'
+alias xenos='xenos-info'

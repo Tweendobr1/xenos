@@ -1,0 +1,57 @@
+post_install() {
+    # Identity files belong to `filesystem`; overwrite them after the
+    # transaction so pacman's file-conflict check does not see them.
+    cat > /etc/os-release <<'EOF'
+NAME="XENos Linux"
+PRETTY_NAME="XENos Linux (Arch Linux based)"
+ID=xenos
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;225;29;46"
+HOME_URL="https://xenos.example.org/"
+DOCUMENTATION_URL="https://xenos.example.org/docs"
+SUPPORT_URL="https://xenos.example.org/support"
+BUG_REPORT_URL="https://xenos.example.org/issues"
+LOGO=xenos-logo
+EOF
+
+    cat > /etc/lsb-release <<'EOF'
+DISTRIB_ID=XENos
+DISTRIB_RELEASE=rolling
+DISTRIB_CODENAME=xenos
+DISTRIB_DESCRIPTION="XENos Linux"
+EOF
+
+    printf 'XENos Linux \\r (\\l)\n' > /etc/issue
+    printf 'xenos\n' > /etc/hostname
+
+    cat > /etc/motd <<'EOF'
+
+  XENos Linux
+  -----------
+  Arch Linux base  /  KDE Plasma  /  XENos Setup
+
+  Commands: xenos-info, xenosfetch, xenos-update
+
+EOF
+
+    # Working mirrors for future updates. The bundled list has many HTTPS
+    # mirrors; reflector is installed too, so users can refresh it later.
+    install -Dm644 /usr/share/xenos/mirrorlist /etc/pacman.d/mirrorlist
+
+    # GRUB branding, if grub is already present in this system. The
+    # /etc/default/grub.d drop-in covers installations done later.
+    if [ -f /etc/default/grub ]; then
+        sed -i 's/^GRUB_DISTRIBUTOR=.*/GRUB_DISTRIBUTOR="XENos"/' /etc/default/grub
+        if ! grep -q '^GRUB_BACKGROUND=' /etc/default/grub; then
+            printf '\nGRUB_BACKGROUND="/usr/share/xenos/grub-background.png"\n' >> /etc/default/grub
+        fi
+    fi
+
+    # Brand the Plasma Login Manager greeter if it is already installed.
+    # On a fresh install plasma-login-manager is installed later, and the
+    # plasmalogin.service drop-in applies the branding on first boot.
+    if [ -x /usr/local/bin/xenos-login-branding ]; then
+        /usr/local/bin/xenos-login-branding || true
+    fi
+}

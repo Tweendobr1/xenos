@@ -1,0 +1,120 @@
+# Packages for the live/install environment.
+# This is a full KDE Plasma live session with Calamares.
+
+# Base live system
+base
+linux
+linux-firmware
+intel-ucode
+amd-ucode
+mkinitcpio
+mkinitcpio-archiso
+systemd
+sudo
+networkmanager
+wpa_supplicant
+openssh
+rsync
+reflector
+pacman-contrib
+man-db
+man-pages
+bash-completion
+nano
+vim
+htop
+less
+which
+logrotate
+git
+curl
+wget
+unzip
+zip
+7zip
+
+# KDE Plasma live desktop
+plasma-meta
+plasma-login-manager
+openbox
+konsole
+dolphin
+kate
+ark
+gwenview
+okular
+spectacle
+discover
+packagekit-qt6
+archlinux-appstream-data
+plasma-nm
+plasma-pa
+bluedevil
+kwallet-pam
+kwalletmanager
+kscreen
+kinfocenter
+systemsettings
+print-manager
+partitionmanager
+
+# X11 session (the live session uses Plasma on X11 for the installer)
+xorg-server
+xorg-xinit
+xorg-xwayland
+xorg-xhost
+mesa
+polkit
+
+# Audio / Bluetooth / printing
+pipewire
+pipewire-pulse
+pipewire-alsa
+pipewire-jack
+wireplumber
+alsa-utils
+sof-firmware
+bluez
+bluez-utils
+cups
+cups-pdf
+system-config-printer
+
+# Fonts
+noto-fonts
+noto-fonts-cjk
+noto-fonts-emoji
+ttf-dejavu
+ttf-liberation
+
+# Desktop integration and browser
+xdg-user-dirs
+xdg-utils
+firefox
+
+# Calamares installer and its helpers.
+# calamares-git is built from the AUR by build.sh into a local repository;
+# the stable AUR package lacks the Python modules we need.
+calamares-git
+libpwquality
+xorg-xkbcomp
+squashfs-tools
+arch-install-scripts
+
+# Filesystems and bootloader tools (useful in the live session)
+grub
+syslinux
+efibootmgr
+os-prober
+mtools
+dosfstools
+e2fsprogs
+btrfs-progs
+xfsprogs
+ntfs-3g
+exfatprogs
+gptfdisk
+parted
+
+# XENos fastfetch (also usable from the live session)
+fastfetch

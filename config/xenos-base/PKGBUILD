@@ -1,0 +1,72 @@
+# Maintainer: XENos
+pkgname=xenos-base
+pkgver=2026.12
+pkgrel=1
+pkgdesc='XENos branding, desktop defaults and user tools'
+arch=('any')
+url='https://xenos.example.org'
+license=('MIT')
+install='xenos-base.install'
+
+package() {
+    local s="$startdir/files"
+
+    # NOTE: /etc/os-release, /etc/issue, /etc/hostname, /etc/lsb-release and
+    # /etc/motd are owned by other packages (filesystem). They are written in
+    # post_install() to avoid file conflicts.
+
+    # fastfetch with the XENos ASCII logo
+    install -Dm644 "$s/fastfetch/logo.txt" "$pkgdir/usr/share/xenos/fastfetch/logo.txt"
+    install -Dm644 "$s/fastfetch/config.jsonc" "$pkgdir/usr/share/xenos/fastfetch/config.jsonc"
+    install -Dm644 "$s/fastfetch/config.jsonc" "$pkgdir/etc/skel/.config/fastfetch/config.jsonc"
+    install -Dm755 "$s/fastfetch/xenosfetch" "$pkgdir/usr/local/bin/xenosfetch"
+
+    # Wallpaper, GRUB background, Plasma colour scheme
+    install -Dm644 "$s/art/wallpaper.png" \
+        "$pkgdir/usr/share/wallpapers/xenos/contents/images/1920x1080.png"
+    install -Dm644 "$s/art/grub-background.png" \
+        "$pkgdir/usr/share/xenos/grub-background.png"
+    install -Dm644 "$s/desktop/XENos.colors" \
+        "$pkgdir/usr/share/color-schemes/XENos.colors"
+
+    # XENos commands and first-boot setup
+    for tool in xenos-update xenos-info xenos-firstboot; do
+        install -Dm755 "$s/desktop/$tool" "$pkgdir/usr/local/bin/$tool"
+    done
+    install -Dm644 "$s/desktop/zshrc" "$pkgdir/etc/skel/.zshrc"
+    install -Dm644 "$s/desktop/starship.toml" "$pkgdir/etc/skel/.config/starship.toml"
+    install -Dm644 "$s/desktop/xenos-firstboot.desktop" \
+        "$pkgdir/etc/skel/.config/autostart/xenos-firstboot.desktop"
+
+    # Plymouth boot splash. /etc/plymouth/plymouthd.conf is owned by plymouth,
+    # so the theme is selected by Calamares' plymouthcfg module after install.
+    install -Dm644 "$s/plymouth/logo.png" \
+        "$pkgdir/usr/share/plymouth/themes/xenos/logo.png"
+    install -Dm644 "$s/plymouth/xenos.plymouth" \
+        "$pkgdir/usr/share/plymouth/themes/xenos/xenos.plymouth"
+    install -Dm644 "$s/plymouth/xenos.script" \
+        "$pkgdir/usr/share/plymouth/themes/xenos/xenos.script"
+    # Mirrorlist baked into the package for post_install() and for the user.
+    install -Dm644 "$s/identity/mirrorlist" "$pkgdir/usr/share/xenos/mirrorlist"
+    install -Dm644 "$s/identity/mkinitcpio-xenos.conf" \
+        "$pkgdir/etc/mkinitcpio.conf.d/99-xenos.conf"
+
+    # GRUB defaults and Plasma Login Manager login-screen branding
+    # (drop-ins so we never own the stock config files)
+    install -Dm644 "$s/identity/grub-xenos.cfg" \
+        "$pkgdir/etc/default/grub.d/99-xenos.cfg"
+    install -Dm644 "$s/identity/plasmalogin-xenos.conf" \
+        "$pkgdir/etc/plasmalogin.conf.d/10-xenos.conf"
+    install -Dm755 "$s/desktop/xenos-login-branding" \
+        "$pkgdir/usr/local/bin/xenos-login-branding"
+    install -Dm644 "$s/desktop/plasmalogin-branding.conf" \
+        "$pkgdir/usr/lib/systemd/system/plasmalogin.service.d/10-xenos-branding.conf"
+
+    # Beginner guide
+    install -Dm644 "$s/guide/index.html" "$pkgdir/usr/share/xenos/guide/index.html"
+    install -Dm755 "$s/guide/xenos-guide" "$pkgdir/usr/local/bin/xenos-guide"
+    install -Dm644 "$s/guide/xenos-guide.desktop" \
+        "$pkgdir/usr/share/applications/xenos-guide.desktop"
+    install -Dm755 "$s/guide/xenos-guide.desktop" \
+        "$pkgdir/etc/skel/Desktop/xenos-guide.desktop"
+}

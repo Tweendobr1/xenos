@@ -1,0 +1,19 @@
+#!/bin/sh
+# Open the XENos beginner guide in the default browser.
+set -eu
+
+guide="/usr/share/xenos/guide/index.html"
+
+if [ ! -r "$guide" ]; then
+    printf 'XENos guide not found: %s\n' "$guide" >&2
+    exit 1
+fi
+
+if command -v xdg-open >/dev/null 2>&1; then
+    exec xdg-open "$guide"
+fi
+if command -v firefox >/dev/null 2>&1; then
+    exec firefox "$guide"
+fi
+
+printf 'Open this file in a browser: %s\n' "$guide"

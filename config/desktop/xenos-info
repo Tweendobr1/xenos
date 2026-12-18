@@ -1,0 +1,18 @@
+#!/bin/sh
+# Short XENos info card, then the branded fastfetch output.
+set -eu
+
+printf '\n  XENos Linux\n  ───────────\n'
+if [ -r /etc/os-release ]; then
+    . /etc/os-release
+    printf '  %s\n' "${PRETTY_NAME:-XENos Linux}"
+    printf '  ID: %s | Build: %s\n' "${ID:-xenos}" "${BUILD_ID:-rolling}"
+fi
+printf '  Kernel: %s\n' "$(uname -r)"
+printf '  Packages: %s\n' "$(pacman -Q 2>/dev/null | wc -l)"
+printf '\n'
+
+if command -v xenosfetch >/dev/null 2>&1; then
+    exec xenosfetch "$@"
+fi
+exec fastfetch "$@"

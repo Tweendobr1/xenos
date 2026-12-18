@@ -1,0 +1,25 @@
+#!/bin/sh
+#
+# XENos live session helper, run as liveuser from KDE Plasma autostart.
+# Applies the XENos desktop look once plasmashell is up, then starts the
+# installer launcher.
+#
+set -u
+
+# plasma-apply-* talk to the running plasmashell over D-Bus; retry briefly
+# while the Plasma session is still coming up.
+tries=0
+while [ "$tries" -lt 15 ]; do
+    if command -v plasma-apply-wallpaperimage >/dev/null 2>&1 && \
+       command -v plasma-apply-colorscheme >/dev/null 2>&1 && \
+       plasma-apply-wallpaperimage \
+           /usr/share/wallpapers/xenos/contents/images/1920x1080.png \
+           >/dev/null 2>&1 && \
+       plasma-apply-colorscheme XENos >/dev/null 2>&1; then
+        break
+    fi
+    tries=$((tries + 1))
+    sleep 1
+done
+
+exec /usr/local/bin/start-calamares

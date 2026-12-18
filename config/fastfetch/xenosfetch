@@ -1,0 +1,3 @@
+#!/bin/sh
+# XENos fastfetch: same tool, with the XENos ASCII logo and module set.
+exec fastfetch --config /usr/share/xenos/fastfetch/config.jsonc "$@"

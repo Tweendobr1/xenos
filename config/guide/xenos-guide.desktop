@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=XENos Guide
+Comment=Guide for new Arch Linux users
+Exec=/usr/local/bin/xenos-guide
+Icon=help-browser
+Terminal=false
+Categories=Documentation;System;
+StartupNotify=true
