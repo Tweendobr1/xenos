@@ -12,6 +12,7 @@ Calamares). ISO компактное: внутри лежит только ма�
 
 - **Страница проекта:** [tweendobr1.github.io/xenos](https://tweendobr1.github.io/xenos/) — описание, скриншоты, инструкция по установке и все ссылки на загрузку.
 - **Одним файлом (Google Диск):** [xenos-net-2026.12.18-x86_64.iso](https://drive.google.com/open?id=1EjgEHPDj29zAArU2aSvvnxqKGRA_MtWo) — 2,72 ГиБ, ничего склеивать не нужно.
+- **Зеркало Internet Archive:** [archive.org/details/xenos-linux-2026-12-18](https://archive.org/details/xenos-linux-2026-12-18) — ISO целиком, прямые ссылки, контрольные суммы и торрент.
 - **GitHub Releases:** [xenos-net-2026.12.18](https://github.com/Tweendobr1/xenos/releases/tag/xenos-net-2026.12.18) — ISO разбит на две части (`part01` и `part02`), так как GitHub ограничивает файл релиза 2 ГиБ. Части склеиваются командами `copy /b` (Windows) или `cat` (Linux/macOS); инструкция и контрольные суммы — в описании релиза.
 
 SHA-256 целого ISO: `bb8bf3e43fa5d017221ae9c1eded917ee4c431d4b111ecab5b5cf9275d0d8a23`.
