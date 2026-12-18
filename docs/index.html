@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XENos Linux — Arch Linux с KDE Plasma 6 и XENos Setup</title>
+<meta name="description" content="XENos Linux — netinstall-дистрибутив на базе Arch Linux: KDE Plasma 6, Plasma Login Manager, установщик XENos Setup, оформление Crimson Shard и онлайн-установка. Сборка 2026.12.18.">
+<meta name="theme-color" content="#0c0407">
+<link rel="canonical" href="https://tweendobr1.github.io/xenos/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="XENos Linux — Arch Linux с KDE Plasma 6 и XENos Setup">
+<meta property="og:description" content="Netinstall-дистрибутив на базе Arch Linux: KDE Plasma 6, Plasma Login Manager, фирменный установщик XENos Setup и оформление Crimson Shard.">
+<meta property="og:url" content="https://tweendobr1.github.io/xenos/">
+<meta property="og:image" content="https://tweendobr1.github.io/xenos/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="XENos Linux — наверх">
+      <img src="assets/logo.png" alt="" width="38" height="38">
+      <span class="brand-text"><strong>XENOS</strong><small>LINUX</small></span>
+    </a>
+    <nav class="nav" aria-label="Разделы страницы">
+      <a href="#features">Возможности</a>
+      <a href="#screenshots">Скриншоты</a>
+      <a href="#download">Скачать</a>
+      <a href="guide.html">Гайд</a>
+      <a class="nav-gh" href="https://github.com/Tweendobr1/xenos" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Netinstall ISO · сборка 2026.12.18</p>
+        <h1><span class="h1-x">X</span>ENOS <span class="h1-linux">Linux</span></h1>
+        <p class="lead">Дистрибутив на базе Arch Linux с KDE Plasma 6, Plasma Login Manager, собственным установщиком <strong>XENos Setup</strong> и фирменным оформлением <strong>Crimson Shard</strong> — от GRUB до рабочего стола.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#download">Скачать ISO</a>
+          <a class="btn btn-ghost" href="https://github.com/Tweendobr1/xenos" target="_blank" rel="noopener">Исходники на GitHub</a>
+        </div>
+        <ul class="hero-meta" aria-label="Кратко о сборке">
+          <li><strong>2,72 ГиБ</strong><span>размер ISO</span></li>
+          <li><strong>BIOS + UEFI</strong><span>загрузка</span></li>
+          <li><strong>Plasma 6.8.4</strong><span>Wayland</span></li>
+          <li><strong>Online</strong><span>установка</span></li>
+        </ul>
+      </div>
+      <figure class="hero-shot">
+        <div class="shot-frame">
+          <img src="assets/desktop.webp" alt="Рабочий стол XENos Linux с KDE Plasma 6 и обоями XENOS" width="1280" height="800" fetchpriority="high">
+        </div>
+        <figcaption>Установленная система: Plasma 6.8.4 · Wayland · VirtualBox (UEFI)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Что внутри</p>
+        <h2>Arch, доведённый до готового стола</h2>
+        <p>Чистая база Arch Linux, KDE Plasma 6 и набор фирменных инструментов XENos. Всё ставится из сети через собственный установщик — без ручной сборки системы с нуля.</p>
+      </div>
+      <div class="features-grid">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          </div>
+          <h3>XENos Setup</h3>
+          <p>Calamares с фирменным брендингом: язык, раскладка, часовой пояс, разметка диска, пользователь и установка GRUB для BIOS и UEFI.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </div>
+          <h3>KDE Plasma 6</h3>
+          <p>Plasma 6.8, Plasma Login Manager на Wayland, Dolphin, Konsole, Kate, Firefox, Discover, PipeWire, NetworkManager, Bluetooth и CUPS.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.4L20 9l-4 4 .9 5.6L12 16l-4.9 2.6L8 13 4 9l5.4-.6L12 3Z"/></svg>
+          </div>
+          <h3>Crimson Shard</h3>
+          <p>Единый стиль во всём: обои, тёмная схема Plasma XENos, фон GRUB, Plymouth-сплэш, экран входа, MOTD и приветствие в терминале.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m4 17 6-5-6-5M12 19h8"/></svg>
+          </div>
+          <h3>xenosfetch</h3>
+          <p>fastfetch с собственным ASCII-логотипом XENOS в красном. Плюс команды <code>xenos-info</code>, <code>xenos-update</code> и <code>xenos-firstboot</code>.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+          </div>
+          <h3>zsh + starship</h3>
+          <p>zsh с автоподсказками и подсветкой синтаксиса, starship-промпт, а также bat, fd, ripgrep, fzf, tmux, tree и jq для новых пользователей.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Zm4-2v18"/></svg>
+          </div>
+          <h3>XENos Guide</h3>
+          <p>Встроенный HTML-гайд для новичка: pacman, sudo, AUR, systemd, сеть и решение проблем. Открывается при первом входе, есть в меню и на рабочем столе.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          </div>
+          <h3>Online-установка</h3>
+          <p>В ISO — компактный базовый rootfs и установщик, а KDE и софт скачиваются из репозиториев Arch при установке. Нужен интернет.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 5h8M8 5v2c0 4-2 7-5 9M6 11c1.5 2.5 3.5 4 5.5 4.5M13 20l4-9 4 9M14.5 17h5"/></svg>
+          </div>
+          <h3>Русский и английский</h3>
+          <p>Два языка системы и раскладки US/RU с переключением по Alt+Shift. В установщике выбираются язык, регион и часовой пояс.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Скриншоты</p>
+        <h2>Как это выглядит</h2>
+        <p>Реальные кадры из VirtualBox: установка, загрузка и рабочий стол после входа. Нажмите на снимок, чтобы открыть его крупнее.</p>
+      </div>
+      <div class="gallery">
+        <button class="gallery-item" type="button" data-full="assets/installer.webp" data-caption="XENos Setup — приветствие установщика">
+          <img src="assets/installer.webp" alt="Окно установщика XENos Setup на экране приветствия" width="1280" height="800" loading="lazy">
+          <span>XENos Setup — приветствие</span>
+        </button>
+        <button class="gallery-item" type="button" data-full="assets/partitions.webp" data-caption="XENos Setup — итог разметки диска (UEFI/GPT)">
+          <img src="assets/partitions.webp" alt="Сводка установщика: GPT, EFI-раздел 512 МиБ и раздел XENos 63,50 ГиБ ext4" width="1280" height="800" loading="lazy">
+          <span>Разметка диска (UEFI/GPT)</span>
+        </button>
+        <button class="gallery-item" type="button" data-full="assets/boot.webp" data-caption="Заставка загрузки XENos">
+          <img src="assets/boot.webp" alt="Тёмный экран загрузки с логотипом XENOS Linux" width="1280" height="800" loading="lazy">
+          <span>Заставка загрузки</span>
+        </button>
+        <button class="gallery-item" type="button" data-full="assets/login.webp" data-caption="Экран входа Plasma Login Manager с фирменным оформлением">
+          <img src="assets/login.webp" alt="Экран входа Plasma Login Manager: пользователь XENos User и размытые обои XENOS" width="1280" height="800" loading="lazy">
+          <span>Экран входа PLM</span>
+        </button>
+        <button class="gallery-item" type="button" data-full="assets/desktop.webp" data-caption="Рабочий стол KDE Plasma 6 (Wayland) установленной системы">
+          <img src="assets/desktop.webp" alt="Рабочий стол XENos Linux: обои XENOS, панель Plasma и иконка XENos Guide" width="1280" height="800" loading="lazy">
+          <span>Рабочий стол Plasma 6</span>
+        </button>
+        <button class="gallery-item" type="button" data-full="assets/desktop-guide.webp" data-caption="Первый вход: открытый XENos Guide и проверка системы">
+          <img src="assets/desktop-guide.webp" alt="Рабочий стол XENos с открытым браузером XENos Guide и терминалом" width="1280" height="800" loading="lazy">
+          <span>Первый вход и гайд</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Скачать</p>
+        <h2>XENos Linux 2026.12.18</h2>
+        <p>Один и тот же netinstall ISO в двух вариантах: целиком с Google Диска или двумя частями в GitHub Releases. Контрольная сумма у них общая.</p>
+      </div>
+
+      <div class="download-grid">
+        <article class="download-card featured">
+          <span class="tag">Одним файлом</span>
+          <h3>Google Диск</h3>
+          <p class="file-name">xenos-net-2026.12.18-x86_64.iso</p>
+          <p class="file-meta">2 922 414 080 байт · 2,72 ГиБ</p>
+          <a class="btn btn-primary btn-wide" href="https://drive.google.com/open?id=1EjgEHPDj29zAArU2aSvvnxqKGRA_MtWo" target="_blank" rel="noopener">Скачать с Google Диска</a>
+          <p class="hint">Для больших файлов Google может показать предупреждение о вирусе — нажмите «Скачать всё равно».</p>
+        </article>
+
+        <article class="download-card">
+          <span class="tag tag-ghost">GitHub Releases</span>
+          <h3>Две части</h3>
+          <p class="file-meta">GitHub принимает в релиз файлы до 2 ГиБ, поэтому ISO разделён на две части. Их нужно склеить после скачивания.</p>
+          <ul class="parts">
+            <li><code>xenos-net-2026.12.18-x86_64.iso.part01</code><span>1 500 000 000 байт</span></li>
+            <li><code>xenos-net-2026.12.18-x86_64.iso.part02</code><span>1 422 414 080 байт</span></li>
+            <li><code>SHA256SUMS.txt</code><span>контрольные суммы</span></li>
+          </ul>
+          <a class="btn btn-ghost btn-wide" href="https://github.com/Tweendobr1/xenos/releases/tag/xenos-net-2026.12.18" target="_blank" rel="noopener">Открыть релиз на GitHub</a>
+        </article>
+      </div>
+
+      <div class="hash-box">
+        <div class="hash-head">
+          <span>SHA-256 целого ISO</span>
+          <button class="copy-btn" type="button" data-copy="bb8bf3e43fa5d017221ae9c1eded917ee4c431d4b111ecab5b5cf9275d0d8a23">Скопировать</button>
+        </div>
+        <code class="hash">bb8bf3e43fa5d017221ae9c1eded917ee4c431d4b111ecab5b5cf9275d0d8a23</code>
+      </div>
+
+      <div class="assemble-grid">
+        <div class="code-card">
+          <div class="code-head">
+            <span>Windows · cmd</span>
+            <button class="copy-btn copy-btn-small" type="button" data-copy="copy /b xenos-net-2026.12.18-x86_64.iso.part01+xenos-net-2026.12.18-x86_64.iso.part02 xenos-net-2026.12.18-x86_64.iso">Скопировать</button>
+          </div>
+          <pre><code>copy /b xenos-net-2026.12.18-x86_64.iso.part01+xenos-net-2026.12.18-x86_64.iso.part02 xenos-net-2026.12.18-x86_64.iso</code></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head">
+            <span>Linux · macOS</span>
+            <button class="copy-btn copy-btn-small" type="button" data-copy="cat xenos-net-2026.12.18-x86_64.iso.part01 xenos-net-2026.12.18-x86_64.iso.part02 &gt; xenos-net-2026.12.18-x86_64.iso">Скопировать</button>
+          </div>
+          <pre><code>cat xenos-net-2026.12.18-x86_64.iso.part01 xenos-net-2026.12.18-x86_64.iso.part02 &gt; xenos-net-2026.12.18-x86_64.iso</code></pre>
+        </div>
+      </div>
+
+      <p class="after-hash">Проверка после сборки: <code>sha256sum xenos-net-2026.12.18-x86_64.iso</code> в Linux/macOS или <code>certutil -hashfile xenos-net-2026.12.18-x86_64.iso SHA256</code> в Windows. Хеш должен совпасть с указанным выше.</p>
+    </div>
+  </section>
+
+  <section id="install" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Установка</p>
+        <h2>Три шага до рабочего стола</h2>
+        <p>ISO — netinstall: ставится только онлайн, зато скачивает свежие пакеты прямо из репозиториев Arch Linux.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step-num">01</span>
+          <h3>Записать ISO</h3>
+          <p>Rufus в режиме <strong>DD</strong> (не ISO), balenaEtcher, Ventoy или <code>dd</code>. Secure Boot нужно выключить — образ не подписан.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">02</span>
+          <h3>Загрузиться</h3>
+          <p>BIOS или UEFI: загрузитесь с флешки и попадёте в live-сессию KDE Plasma с автологином. XENos Setup запустится сам.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">03</span>
+          <h3>Установить онлайн</h3>
+          <p>Выберите «Erase disk» и ext4. Пакеты скачаются из репозиториев Arch — нужен интернет. После перезагрузки: GRUB, Plymouth, экран входа и Plasma.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="status" class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Статус</p>
+        <h2>Что проверено и что важно знать</h2>
+        <p>Сборка протестирована в VirtualBox в двух режимах загрузки. Перед установкой на реальный компьютер с важными данными прочитайте ограничения.</p>
+      </div>
+      <div class="status-grid">
+        <article class="status-card status-ok">
+          <h3>Проверено в VirtualBox</h3>
+          <ul>
+            <li>Загрузка ISO в BIOS/MBR и UEFI/GPT</li>
+            <li>Установка «Erase disk»: ext4, GPT и EFI-раздел 512 МиБ</li>
+            <li>Загрузка установленной системы через красный GRUB и Plymouth</li>
+            <li>Plasma Login Manager, вход и Wayland-сессия KDE Plasma 6.8.4</li>
+            <li>Фирменное оформление, <code>xenosfetch</code> и XENos Guide</li>
+          </ul>
+        </article>
+        <article class="status-card status-warn">
+          <h3>Важно знать</h3>
+          <ul>
+            <li>Проверена только установка «стереть диск»; dual boot, ручная разметка и шифрование не тестировались.</li>
+            <li>Проприетарные драйверы NVIDIA не входят в набор — только mesa.</li>
+            <li>Нужен интернет при установке; сценарий «только Wi-Fi» в live-среде стоит проверить заранее.</li>
+            <li>Live-сессия в VirtualBox с 4 ГБ RAM и 2 vCPU подвисала; с 6 ГБ и 1 vCPU установка прошла. Рекомендуется 8 ГБ RAM.</li>
+            <li>Проект экспериментальный — перед установкой сделайте резервную копию данных.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="assets/logo.png" alt="" width="36" height="36">
+      <div><strong>XENOS LINUX</strong><span>2026.12.18 · MIT License</span></div>
+    </div>
+    <nav class="footer-links" aria-label="Ссылки">
+      <a href="https://github.com/Tweendobr1/xenos" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/Tweendobr1/xenos/releases/tag/xenos-net-2026.12.18" target="_blank" rel="noopener">Релиз</a>
+      <a href="https://drive.google.com/open?id=1EjgEHPDj29zAArU2aSvvnxqKGRA_MtWo" target="_blank" rel="noopener">Google Диск</a>
+      <a href="guide.html">Гайд</a>
+      <a href="https://github.com/Tweendobr1/xenos#readme" target="_blank" rel="noopener">README</a>
+    </nav>
+  </div>
+  <div class="container footer-note">
+    <p>Независимый проект, не связанный с Arch Linux, KDE e.V. или Calamares. Собрано на Arch Linux · KDE Plasma 6 · Calamares.</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" type="button" aria-label="Закрыть">×</button>
+  <figure>
+    <img id="lightbox-img" src="" alt="">
+    <figcaption id="lightbox-caption"></figcaption>
+  </figure>
+</div>
+
+<script>
+(function () {
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightbox-img');
+  var lbCap = document.getElementById('lightbox-caption');
+  var closeBtn = lightbox.querySelector('.lightbox-close');
+
+  function openLightbox(full, caption, alt) {
+    lbImg.src = full;
+    lbImg.alt = alt || caption || '';
+    lbCap.textContent = caption || '';
+    lightbox.hidden = false;
+    document.body.classList.add('no-scroll');
+    closeBtn.focus();
+  }
+
+  function closeLightbox() {
+    lightbox.hidden = true;
+    lbImg.src = '';
+    document.body.classList.remove('no-scroll');
+  }
+
+  document.querySelectorAll('.gallery-item').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var img = btn.querySelector('img');
+      openLightbox(btn.dataset.full, btn.dataset.caption, img && img.alt);
+    });
+  });
+
+  closeBtn.addEventListener('click', closeLightbox);
+
+  lightbox.addEventListener('click', function (e) {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
+  });
+
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    var original = btn.textContent;
+    btn.addEventListener('click', function () {
+      var text = btn.dataset.copy;
+      function done(label) {
+        btn.textContent = label;
+        setTimeout(function () { btn.textContent = original; }, 1600);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { done('Скопировано'); }, function () {
+          fallbackCopy(text, done);
+        });
+      } else {
+        fallbackCopy(text, done);
+      }
+    });
+  });
+
+  function fallbackCopy(text, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      ta.remove();
+      done(ok ? 'Скопировано' : 'Не удалось');
+    } catch (err) {
+      done('Не удалось');
+    }
+  }
+})();
+</script>
+</body>
+</html>
